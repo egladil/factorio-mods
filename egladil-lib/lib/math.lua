@@ -1,6 +1,6 @@
 local math = {}
 
-for name, func in pairs(require('__flib__/math')) do
+for name, func in pairs(require('__flib__.math')) do
     math[name] = func
 end
 
