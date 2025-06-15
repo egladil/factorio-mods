@@ -25,7 +25,7 @@ end
 function hash.fnv1a(data)
     local result = 0x811c9dc5
 
-    if type(data) == "number" then
+    if type(data) == 'number' then
         result = bit32.bxor(result, data)
         result = hash.multiply32(result, prime)
     else
