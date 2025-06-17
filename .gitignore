@@ -1,2 +1,6 @@
 .vscode/
 desktop.ini
+/*.zip
+!*/*.zip
+/mod-list.json
+/mod-settings.dat
