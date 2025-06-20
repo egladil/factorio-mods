@@ -12,7 +12,7 @@ end
 --- @field weight number
 --- @field value any
 
---- @param data Array<WeightAndValue>
+--- @param data flib.Array<WeightAndValue>
 --- @param generator LuaRandomGenerator
 function random.weighted_in_list(data, generator)
     local total_weight = 0

@@ -5,13 +5,13 @@ local update_spreader = {}
 --- @field id integer
 --- @field handler function
 
---- @type {[integer]: {[integer]: Array<UpdateSpreaderEntry>}}
+--- @type {[integer]: {[integer]: flib.Array<UpdateSpreaderEntry>}}
 local spread_updates = {}
 
 function update_spreader.get_next_id()
-    global.update_spreader_id = global.update_spreader_id or 0
-    global.update_spreader_id = global.update_spreader_id + 1
-    return global.update_spreader_id
+    storage.update_spreader_id = storage.update_spreader_id or 0
+    storage.update_spreader_id = storage.update_spreader_id + 1
+    return storage.update_spreader_id
 end
 
 --- @param rate integer
