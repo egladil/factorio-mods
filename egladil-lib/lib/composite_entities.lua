@@ -71,7 +71,7 @@ local function release_id(id)
 end
 
 --- @param composite CompositeEntity
---- @param entity LuaEntity|flib.Array<LuaEntity>
+--- @param entity LuaEntity
 --- @param entity_lookup table<LuaEntity, CompositeEntity>
 local function add_internal(composite, entity, entity_lookup)
     local old = entity_lookup[entity.unit_number]
@@ -86,7 +86,7 @@ local function add_internal(composite, entity, entity_lookup)
 end
 
 --- @param composite CompositeEntity
---- @param entity LuaEntity|flib.Array<LuaEntity>
+--- @param entity LuaEntity
 --- @param entity_lookup table<LuaEntity, CompositeEntity>
 local function remove_internal(composite, entity, entity_lookup)
     local index = table.find(composite.entities, entity)
