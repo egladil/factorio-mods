@@ -1,5 +1,6 @@
 
 local hsx = require('lib.hsx')
+local hash = require('lib.hash')
 
 
 --- @class HsvColor
@@ -69,6 +70,24 @@ function color.valueify(rgb, v)
     local hsv = color.rgb2hsv(rgb)
     hsv.v = (v ~= nil) and v or 1
     return color.hsv2rgb(hsv)
+end
+
+--- @param rgb uint32
+--- @param alpha float?
+--- @return Color
+function color.from_rgb24(rgb, alpha)
+  return {
+    r = bit32.band(bit32.rshift(rgb, 16), 0xFF) / 255,
+    g = bit32.band(bit32.rshift(rgb, 8), 0xFF) / 255,
+    b = bit32.band(rgb, 0xFF) / 255,
+    a = alpha or 1,
+  }
+end
+
+--- @param data integer|string|flib.Array<integer>
+--- @param alpha float?
+function color.from_hash(data, alpha)
+    return color.from_rgb24(hash.fnv1a(data), alpha)
 end
 
 return color

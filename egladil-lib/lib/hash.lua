@@ -20,7 +20,7 @@ function hash.add32(a, b)
     return (a + b) % 0x100000000
 end
 
---- @param data integer|table
+--- @param data integer|string|flib.Array<integer>
 --- @return integer
 function hash.fnv1a(data)
     local result = 0x811c9dc5
@@ -28,6 +28,12 @@ function hash.fnv1a(data)
     if type(data) == 'number' then
         result = bit32.bxor(result, data)
         result = hash.multiply32(result, prime)
+    elseif type(data) == 'string' then
+        for i = 1, #data do
+            local value = data:byte(i)
+            result = bit32.bxor(result, value)
+            result = hash.multiply32(result, prime)
+        end
     else
         --- @cast data table
         for _, value in ipairs(data) do
