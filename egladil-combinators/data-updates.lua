@@ -1,0 +1,10 @@
+table = require('__flib__.table')
+data_util = require('__egladil-lib__.lib.data-util')
+prototype_util = require('__flib__.prototypes')
+position = require('__flib__.position')
+localisation = require('__egladil-lib__.lib.localisation')
+color = require('__egladil-lib__.lib.color')
+signal_utils = require('lib.signal-utils')
+meld = require('meld')
+
+require('prototypes.tech-updates')

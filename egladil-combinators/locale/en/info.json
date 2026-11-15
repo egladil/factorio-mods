@@ -1,0 +1,16 @@
+{
+    "font": {
+        "egladil-jetbrains-mono-regular": [
+            "__egladil-combinators__/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf"
+        ],
+        "egladil-jetbrains-mono-bold": [
+            "__egladil-combinators__/fonts/JetBrainsMono/JetBrainsMono-Bold.ttf"
+        ],
+        "egladil-jetbrains-mono-italic": [
+            "__egladil-combinators__/fonts/JetBrainsMono/JetBrainsMono-Italic.ttf"
+        ],
+        "egladil-jetbrains-mono-bold-italic": [
+            "__egladil-combinators__/fonts/JetBrainsMono/JetBrainsMono-BoldItalic.ttf"
+        ]
+    }
+}

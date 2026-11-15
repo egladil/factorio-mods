@@ -1,0 +1,14 @@
+{
+	"name": "egladil-combinators",
+	"version": "0.0.1",
+	"title": "More combinators",
+	"author": "egladil",
+	"contact": "",
+	"homepage": "",
+	"factorio_version": "2.0",
+	"dependencies": [
+		"base >= 2.0.32",
+        "egladil-lib >= 0.0.2"
+	],
+	"description": "More combinators"
+}
