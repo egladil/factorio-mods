@@ -1,0 +1,8 @@
+{
+  "name": "egladil-quickstart",
+  "version": "0.0.1",
+  "title": "egladil quick start",
+  "author": "egladil",
+  "factorio_version": "1.1",
+  "dependencies": ["base >= 0.18"]
+}
