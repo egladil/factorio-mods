@@ -1,0 +1,14 @@
+{
+	"name": "egladil-robo-hub",
+	"version": "0.0.1",
+	"title": "Roboport platform hub",
+	"author": "egladil",
+	"contact": "",
+	"homepage": "",
+	"factorio_version": "2.0",
+	"dependencies": [
+		"base >= 2.0.32",
+        "egladil-lib >= 0.0.1"
+	],
+	"description": "Roboport platform hub"
+}
