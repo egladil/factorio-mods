@@ -1,0 +1,15 @@
+{
+	"name": "egladil-warfare",
+	"version": "0.0.1",
+	"title": "More turrets",
+	"author": "egladil",
+	"contact": "",
+	"homepage": "",
+	"factorio_version": "2.0",
+	"dependencies": [
+		"base >= 2.0.32",
+        "egladil-lib >= 0.0.1",
+		"?space-age >= 2.0.77"
+	],
+	"description": "More turrets and other combat related things"
+}
