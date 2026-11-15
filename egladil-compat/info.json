@@ -1,6 +1,6 @@
 {
 	"name": "egladil-compat",
-	"version": "0.19.0",
+	"version": "0.20.0",
 	"title": "egladil-compat",
 	"author": "egladil",
 	"contact": "",
@@ -28,7 +28,20 @@
 		"?Realistic_Electric_Trains >= 0.4.4",
 		"?Surfaces_Reloaded >= 1.1.4",
 		"?Krastorio2 >= 1.1.4",
-		"?angelsaddons-mobility >= 0.0.8"
+		"?angelsaddons-mobility >= 0.0.8",
+		
+		"?flip-dots >= 0.0.6",
+		"?more-color-signals >= 1.0.1",
+		"?rd-antidark >= 1.0.2",
+		"?SchallVirtualSignal >= 1.1.2",
+		"?SchallCircuitScaling >= 1.1.0",
+		"?Dectorio >= 0.12.6",
+		"?InlaidLampsExtended >= 1.1.2",
+		"?integratedCircuitryFixed >= 1.1.5",
+		"?compaktcircuit >= 1.1.7",
+		
+		"?crafting_combinator_xeraph >= 0.4.3",
+		"?SwapableCombinators >= 1.0.0"
 	],
 	"description": "Compatibility and extras"
 }

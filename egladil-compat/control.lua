@@ -1,4 +1,6 @@
 
+local enable_update_cavern_surface = false
+
 function update_cavern_autoplace(autoplace_controls, type_name)
 	if not settings.global["egladil-supermodded-cavern-" .. type_name .. "-frequency"] then
 		return
@@ -38,16 +40,44 @@ function update_cavern_surface(surface)
 	log(serpent.block(surface.map_gen_settings))
 end
 
+
 script.on_event({defines.events.on_surface_created},
 	function (e)
-		log("nauvis => " .. serpent.block(game.get_surface("nauvis").map_gen_settings))
-	
+		if not enable_update_cavern_surface then
+			return
+		end
+
 		local surface = game.get_surface(e.surface_index)
 		if surface then
-			log(surface.name)
 			if string.find(surface.name, "surfacesmod-cavern-", 0, true) then
+				log("nauvis => " .. surface.name .. ': ' .. serpent.block(game.get_surface("nauvis").map_gen_settings))
 				update_cavern_surface(surface)
+			elseif string.find(surface.name, "nauvis-caves:") then
+				remote.call('RSO', 'ignoreSurface', surface.name)
 			end
 		end
 	end
 )
+
+-- script.on_event(defines.events.on_chart_tag_added, function(event)
+-- 	if event.tag.text ~= 'tag' then
+-- 		return
+-- 	end
+
+-- 	local surface = game.surfaces['nauvis-caves:-1']
+-- 	if not surface then
+-- 		return
+-- 	end
+
+-- 	game.print('Ignoring caves')
+
+-- 	remote.call('RSO', 'ignoreSurface', surface.name)
+
+-- 	game.print('Deleting resources')
+
+-- 	local resources = surface.find_entities_filtered{type = "resource"}
+-- 	for _, resource in ipairs(resources) do
+-- 		resource.destroy()
+-- 	end
+-- end)
+

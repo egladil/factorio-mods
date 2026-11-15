@@ -19,27 +19,35 @@ local function set_type(name)
   return train_type
 end
 
-if mods["angelsaddons-mobility"] and mods["Krastorio2"] then
-	for _, entity_type_name in pairs {
-	  "crawler-locomotive",
-	  "crawler-locomotive-wagon",
-	  "petro-locomotive-1",
-	  "smelting-locomotive-1",
-	  "smelting-locomotive-tender"
-	} do
-		local entity_type_tiers = angelsmods.addons.mobility[set_type(entity_type_name)].tier_amount
-		if entity_type_tiers > 1 then
-		  for entity_tier = 1, entity_type_tiers, 1 do
-			local entity_name = entity_type_name
-			if entity_tier > 1 then
-			  entity_name = entity_name .. "-" .. entity_tier
-			end
-			
-			log("Updating fuel for: " .. entity_name)
-			
-			data.raw["locomotive"][entity_name].burner.fuel_category = nil
-			data.raw["locomotive"][entity_name].burner.fuel_categories = { "chemical", "vehicle-fuel" }
-		  end
-		end		
+if mods["angelsaddons-mobility"] then
+	if mods["Krastorio2"] then
+		for _, entity_type_name in pairs {
+		  "crawler-locomotive",
+		  "crawler-locomotive-wagon",
+		  "petro-locomotive-1",
+		  "smelting-locomotive-1",
+		  "smelting-locomotive-tender"
+		} do
+			local entity_type_tiers = angelsmods.addons.mobility[set_type(entity_type_name)].tier_amount
+			if entity_type_tiers > 1 then
+			  for entity_tier = 1, entity_type_tiers, 1 do
+				local entity_name = entity_type_name
+				if entity_tier > 1 then
+				  entity_name = entity_name .. "-" .. entity_tier
+				end
+				
+				log("Updating fuel for: " .. entity_name)
+				
+				data.raw["locomotive"][entity_name].burner.fuel_category = nil
+				data.raw["locomotive"][entity_name].burner.fuel_categories = { "chemical", "vehicle-fuel" }
+			  end
+			end		
+		end
+	end
+	
+	if mods["SchallCircuitGroup"] then
+		data.raw["item-subgroup"]["angels-vehicle-train-crawler"].group = 'transport'
+		data.raw["item-subgroup"]["angels-petrotrain"].group = 'transport'
+		data.raw["item-subgroup"]["angels-smeltingtrain"].group = 'transport'
 	end
 end
