@@ -3,7 +3,7 @@ if mods["angelsindustries"] or mods["bobwarfare"] then
 	data:extend({
 	  {
 		type = "item",
-		name = "pdx-atomic-warhead",
+		name = "egladil-atomic-warhead",
 		icon = "__egladil-compat__/graphics/icons/atomic-warhead.png",
 		icon_size = 64, icon_mipmaps = 4,
 		subgroup = "ammo",
@@ -12,7 +12,7 @@ if mods["angelsindustries"] or mods["bobwarfare"] then
 	  },
 	  {
 		type = "recipe",
-		name = "pdx-atomic-warhead",
+		name = "egladil-atomic-warhead",
 		enabled = false,
 		energy_required = 50,
 		icons={
@@ -26,7 +26,7 @@ if mods["angelsindustries"] or mods["bobwarfare"] then
 		  {"explosives", 5},
 		  {"uranium-235", 30}
 		},
-		result = "pdx-atomic-warhead"
+		result = "egladil-atomic-warhead"
 	  },
 	})
 end
@@ -35,7 +35,7 @@ if mods["angelsindustries"] then
 	data:extend({
 	  {
 		type = "recipe",
-		name = "pdx-atomic-warhead-angel",
+		name = "egladil-atomic-warhead-angel",
 		enabled = false,
 		energy_required = 50,
 		icons={
@@ -49,11 +49,11 @@ if mods["angelsindustries"] then
 		  {"explosives", 5},
 		  {"plutonium-240", 30}
 		},
-		result = "pdx-atomic-warhead"
+		result = "egladil-atomic-warhead"
 	  },
 	  {
 		type = "recipe",
-		name = "pdx-atomic-warhead-angel-2",
+		name = "egladil-atomic-warhead-angel-2",
         category = "advanced-chemistry",
 		enabled = false,
 		energy_required = 50,
@@ -71,7 +71,7 @@ if mods["angelsindustries"] then
 		},
 		results =
 		{
-		  {type = "item", name = "pdx-atomic-warhead", amount = 2}
+		  {type = "item", name = "egladil-atomic-warhead", amount = 2}
 		},
 	  },
 	})

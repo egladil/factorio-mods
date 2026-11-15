@@ -4,7 +4,7 @@ function make_cavern_autoplace_setting(name, sort, hide)
 	{
 		{
 			type = "double-setting",
-			name = "pdx-supermodded-cavern-" .. name .. "-frequency",
+			name = "egladil-supermodded-cavern-" .. name .. "-frequency",
 			setting_type = "runtime-global",
 			minimum_value = 0,
 			maximum_value = 10,
@@ -14,7 +14,7 @@ function make_cavern_autoplace_setting(name, sort, hide)
 		},
 		{
 			type = "double-setting",
-			name = "pdx-supermodded-cavern-" .. name .. "-size",
+			name = "egladil-supermodded-cavern-" .. name .. "-size",
 			setting_type = "runtime-global",
 			minimum_value = 0,
 			maximum_value = 10,
@@ -24,7 +24,7 @@ function make_cavern_autoplace_setting(name, sort, hide)
 		},
 		{
 			type = "double-setting",
-			name = "pdx-supermodded-cavern-" .. name .. "-richness",
+			name = "egladil-supermodded-cavern-" .. name .. "-richness",
 			setting_type = "runtime-global",
 			minimum_value = 0,
 			maximum_value = 10,

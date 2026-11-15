@@ -1,13 +1,13 @@
 
 function update_cavern_autoplace(autoplace_controls, type_name)
-	if not settings.global["pdx-supermodded-cavern-" .. type_name .. "-frequency"] then
+	if not settings.global["egladil-supermodded-cavern-" .. type_name .. "-frequency"] then
 		return
 	end
 	
 	local info = {
-		frequency = settings.global["pdx-supermodded-cavern-" .. type_name .. "-frequency"].value,
-		size = settings.global["pdx-supermodded-cavern-" .. type_name .. "-size"].value,
-		richness = settings.global["pdx-supermodded-cavern-" .. type_name .. "-richness"].value
+		frequency = settings.global["egladil-supermodded-cavern-" .. type_name .. "-frequency"].value,
+		size = settings.global["egladil-supermodded-cavern-" .. type_name .. "-size"].value,
+		richness = settings.global["egladil-supermodded-cavern-" .. type_name .. "-richness"].value
 	}
 		
 --	if info.frequency > 0 and info.size > 0 and info.richness > 0 then

@@ -1,13 +1,13 @@
 {
 	"name": "egladil-compat",
-	"version": "0.18.0",
+	"version": "0.19.0",
 	"title": "egladil-compat",
 	"author": "egladil",
 	"contact": "",
 	"homepage": "",
-	"factorio_version": "0.18",
+	"factorio_version": "1.1",
 	"dependencies": [
-		"base >= 0.18",
+		"base >= 1.1.37",
 		
 		"?aai-vehicles-chaingunner >= 0.5.2",
 		"?aai-vehicles-flame-tank >= 0.4.1",
@@ -26,7 +26,9 @@
 		
 		"?cargo-ships >= 0.0.54",
 		"?Realistic_Electric_Trains >= 0.4.4",
-		"?Surfaces_Reloaded >= 1.1.4"
+		"?Surfaces_Reloaded >= 1.1.4",
+		"?Krastorio2 >= 1.1.4",
+		"?angelsaddons-mobility >= 0.0.8"
 	],
 	"description": "Compatibility and extras"
 }
