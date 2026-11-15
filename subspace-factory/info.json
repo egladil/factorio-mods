@@ -1,0 +1,14 @@
+{
+    "name": "subspace-factory",
+    "version": "0.0.1",
+    "title": "Subspace factory",
+    "author": "egladil",
+    "description": "Your factory is located in an endless grey void. You will need to do incursions into the real world to gather resources.",
+    "factorio_version": "1.1",
+    "dependencies": [
+        "base >= 1.1.109",
+        "flib >= 0.14.2",
+        "Krastorio2Assets >= 1.2.3",
+        "planetorio >= 0.1.5"
+    ]
+}
