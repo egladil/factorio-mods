@@ -1,0 +1,31 @@
+{
+	"name": "egladil-signal-groups",
+	"version": "0.0.2",
+	"title": "Signal groups",
+	"author": "egladil",
+	"contact": "",
+	"homepage": "",
+	"factorio_version": "2.0",
+	"dependencies": [
+		"base >= 2.0.32",
+        "egladil-lib >= 0.0.1",
+		"?aai-signals >= 0.7.1",
+		"?compaktcircuit >= 2.0.28",
+		"?Dectorio >= 0.13.1",
+		"?energy-combinator >= 1.1.1",
+		"?informatron >= 0.4.0",
+		"?Inventory Sensor >= 2.0.6",
+		"?inventory-sensor-improved >= 2.0.1",
+		"?lo-virtual-signals >= 1.0.0",
+		"?more-colour-signals >= 1.0.1",
+		"?more-hearts >= 1.0.0",
+		"?more_circuit_signals_UPDATED >= 1.2.1",
+		"?Nexus-Threat >= 1.0.6",
+		"?SchallVirtualSignal >= 2.0.0",
+		"?space-platform-flow-monitor >= 0.1.7",
+		"?speaker-signals-2 >= 2.0.1",
+		"?SpidertronPatrols >= 2.6.4",
+		"?virtual-signals2 >= 1.3.0"
+	],
+	"description": "Move various modded signals to their own groups"
+}
