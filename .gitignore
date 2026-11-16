@@ -4,3 +4,4 @@ desktop.ini
 !*/*.zip
 /mod-list.json
 /mod-settings.dat
+/build/
