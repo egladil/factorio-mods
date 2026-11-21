@@ -3,6 +3,8 @@
 --- @field id uint32
 --- @field entities flib.Array<LuaEntity>
 
+local array = require('__flib__.array')
+
 local composite_entities = {}
 
 local storage_name = 'composite_entities'
@@ -89,7 +91,7 @@ end
 --- @param entity LuaEntity
 --- @param entity_lookup table<LuaEntity, CompositeEntity>
 local function remove_internal(composite, entity, entity_lookup)
-    local index = table.find(composite.entities, entity)
+    local index = array.find(composite.entities, entity)
     if index then
         table.remove(composite.entities, index)
     end
