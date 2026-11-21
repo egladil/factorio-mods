@@ -1,18 +1,18 @@
 {
 	"name": "egladil-asteroid-tweaks",
-	"version": "0.0.1",
+	"version": "2.1.1",
 	"title": "Asteroid tweaks",
 	"author": "egladil",
 	"contact": "",
 	"homepage": "",
-	"factorio_version": "2.0",
+	"factorio_version": "2.1",
 	"dependencies": [
-		"base >= 2.0.32",
-        "egladil-lib >= 0.0.1",
-		"space-age >= 2.0.77",
-		"?planet-muluna >= 2.1.93",
+		"base >= 2.1.24",
+        "egladil-lib >= 2.1.2",
+		"space-age >= 2.1.24",
+		"?planet-muluna >= 2.9.15",
 		"?More-Asteroids >= 0.4.3",
-		"?AsteroidBelt >= 1.2.10"
+		"?AsteroidBelt >= 1.2.11"
 	],
 	"description": "Add extra asteroid types from Muluna and More asteroids to shattered planet route and asteroid belt route"
 }
