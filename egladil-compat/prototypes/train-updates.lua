@@ -22,11 +22,11 @@ end
 if mods["angelsaddons-mobility"] then
 	if mods["Krastorio2"] then
 		for _, entity_type_name in pairs {
-		  "crawler-locomotive",
-		  "crawler-locomotive-wagon",
-		  "petro-locomotive-1",
-		  "smelting-locomotive-1",
-		  "smelting-locomotive-tender"
+		  "angels-crawler-locomotive",
+		  "angels-crawler-locomotive-tender",
+		  "angels-petro-locomotive",
+		  "angels-smelting-locomotive",
+		  "angels-smelting-locomotive-tender"
 		} do
 			local entity_type_tiers = angelsmods.addons.mobility[set_type(entity_type_name)].tier_amount
 			if entity_type_tiers > 1 then
@@ -38,8 +38,10 @@ if mods["angelsaddons-mobility"] then
 				
 				log("Updating fuel for: " .. entity_name)
 				
-				data.raw["locomotive"][entity_name].burner.fuel_category = nil
-				data.raw["locomotive"][entity_name].burner.fuel_categories = { "chemical", "vehicle-fuel" }
+				local source = data.raw["locomotive"][entity_name].energy_source
+				if source and source.type == "burner" then
+					source.fuel_categories = { "chemical", "kr-vehicle-fuel" }
+				end
 			  end
 			end		
 		end
