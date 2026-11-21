@@ -1,6 +1,6 @@
 
 local math = require('__egladil-lib__.lib.math')
-local table = require('__flib__.table')
+local table = require('__egladil-lib__.lib.table')
 
 local data_util = {}
 

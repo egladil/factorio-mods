@@ -1,14 +1,14 @@
 {
 	"name": "egladil-lib",
-	"version": "0.0.1",
+	"version": "2.1.2",
 	"title": "egladil's library",
 	"author": "egladil",
 	"contact": "",
 	"homepage": "",
-	"factorio_version": "2.0",
+	"factorio_version": "2.1",
 	"dependencies": [
-		"base >= 2.0.32",
-        "flib >= 0.16.2"
+		"base >= 2.1.24",
+		"flib >= 0.17.2"
 	],
 	"description": "Various utilities for my mods."
 }
