@@ -29,8 +29,9 @@ for _,variant in pairs(variants) do
             }
         })
     })
+    assert(new_chest.robot_door and new_chest.robot_door.animation, 'logistic chest ' .. variant .. ' has no robot_door.animation')
     recursive_replace_filename(
-        new_chest.animation,
+        new_chest,
         ('__base__/graphics/entity/logistic-chest/%s.png'):format(variant),
         ('__egladil-robo-hub__/graphics/entity/%s.png'):format(variant)
     )

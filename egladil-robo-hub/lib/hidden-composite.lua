@@ -1,4 +1,4 @@
-local table = require('__flib__.table')
+local table = require('__egladil-lib__.lib.table')
 local position = require('__flib__.position')
 local math = require('__egladil-lib__.lib.math')
 local composite_entities = require('__egladil-lib__.lib.composite_entities')

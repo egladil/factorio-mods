@@ -1,4 +1,4 @@
-table = require('__flib__.table')
+table = require('__egladil-lib__.lib.table')
 position = require('__flib__.position')
 bounding_box = require('__flib__.bounding-box')
 direction = require('__flib__.direction')
