@@ -8,8 +8,8 @@ for i=1,4 do
     table.insert(circuit_connector, table.deep_copy(data.raw['ammo-turret']['rocket-turret'].circuit_connector[1]))
 end
 
-local energy_turret = table.deep_merge({
-    data.raw['electric-turret']['tesla-turret'],
+local energy_turret = meld.meld(
+    table.deep_copy(data.raw['electric-turret']['tesla-turret']),
     {
         name = name,
         order = order,
@@ -24,8 +24,8 @@ local energy_turret = table.deep_merge({
         },
         turret_base_has_direction = true,
         circuit_connector = circuit_connector,
-    },
-})
+    }
+)
 
 energy_turret.attack_parameters = {
     type = 'beam',
@@ -53,12 +53,12 @@ energy_turret.attack_parameters = {
     }
 }
 
-local beam = table.deep_merge({
-    data.raw['beam']['laser-beam'],
+local beam = meld.meld(
+    table.deep_copy(data.raw['beam']['laser-beam']),
     {
         name = beam_name,
-    },
-})
+    }
+)
 
 local function update_beam_gfx(data)
     if not data.filename then
@@ -77,15 +77,15 @@ update_beam_gfx(beam.graphics_set)
 data:extend({
     energy_turret,
     beam,
-    table.deep_merge({
-        data.raw['item']['tesla-turret'],
+    meld.meld(
+        table.deep_copy(data.raw['item']['tesla-turret']),
         {
             type = 'item',
             name = name,
             order = order,
             place_result = name,
-        },
-    }),
+        }
+    ),
     {
         type = 'recipe',
         name = name,

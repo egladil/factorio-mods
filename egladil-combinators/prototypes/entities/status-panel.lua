@@ -42,16 +42,16 @@ data:extend({
             }),
         }
     ),
-    table.deep_merge({
-        data.raw['item']['constant-combinator'],
+    meld.meld(
+        table.deep_copy(data.raw['item']['constant-combinator']),
         {
             type = 'item',
             name = name,
             subgroup = subgroup,
             place_result = name,
             icon = '__egladil-combinators__/graphics/icons/status-panel.png',
-        },
-    }),
+        }
+    ),
     {
         type = 'recipe',
         name = name,

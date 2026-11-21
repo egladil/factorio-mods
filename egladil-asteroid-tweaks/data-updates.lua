@@ -146,13 +146,13 @@ local function add_definitions(prototype)
             for _,type in pairs(asteroid_types) do
                 local info = get_asteroid_info(size, type)
                 if info and not has_asteroid_type(info, prototype.asteroid_spawn_definitions) then
-                    table.insert(new_definitions, table.deep_merge({
+                    table.insert(new_definitions, meld.meld(
                         table.deep_copy(source),
                         {
                             type = info.type,
                             asteroid = info.name,
-                        },
-                    }))
+                        }
+                    ))
                 end
             end
         end

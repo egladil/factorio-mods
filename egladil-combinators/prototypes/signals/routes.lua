@@ -24,14 +24,15 @@ signal_utils.add_signal_prototypes(
 
 local platform = data.raw['surface']['space-platform']
 if platform and not data.raw['virtual-signal']['space-platform'] then
-    local signal = table.deep_merge({
-        platform,
-        {
-            type = 'virtual-signal',
-            hidden_in_factoriopedia = true,
-            localised_name = platform.localised_name or {'surface-name.space-platform'}
-        },
+    data:extend({
+        meld.meld(
+            table.deep_copy(platform),
+            {
+                type = 'virtual-signal',
+                surface_properties = meld.delete(),
+                hidden_in_factoriopedia = true,
+                localised_name = platform.localised_name or {'surface-name.space-platform'}
+            }
+        )
     })
-    signal.surface_properties = nil
-    data:extend({signal})
 end

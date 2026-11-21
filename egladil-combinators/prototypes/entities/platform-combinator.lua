@@ -82,16 +82,16 @@ recursive_replace_filename(
 
 data:extend({
     combinator,
-    table.deep_merge({
-        data.raw['item']['arithmetic-combinator'],
+    meld.meld(
+        table.deep_copy(data.raw['item']['arithmetic-combinator']),
         {
             type = 'item',
             name = name,
             subgroup = subgroup,
             place_result = name,
             icon = '__egladil-combinators__/graphics/icons/selector-combinator-h220.png',
-        },
-    }),
+        }
+    ),
     {
         type = 'recipe',
         name = name,

@@ -10,8 +10,8 @@ for i=1,4 do
 end
 
 data:extend({
-    table.deep_merge({
-        data.raw['ammo-turret']['gun-turret'],
+    meld.meld(
+        table.deep_copy(data.raw['ammo-turret']['gun-turret']),
         {
             name = name,
             order = order,
@@ -27,17 +27,17 @@ data:extend({
             },
             turret_base_has_direction = true,
             circuit_connector = circuit_connector,
-        },
-    }),
-    table.deep_merge({
-        data.raw['item']['gun-turret'],
+        }
+    ),
+    meld.meld(
+        table.deep_copy(data.raw['item']['gun-turret']),
         {
             type = 'item',
             name = name,
             order = order,
             place_result = name,
-        },
-    }),
+        }
+    ),
     {
         type = 'recipe',
         name = name,

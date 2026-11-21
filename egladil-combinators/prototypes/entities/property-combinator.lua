@@ -3,25 +3,25 @@ local name = 'egladil-property-combinator'
 local subgroup = 'egladil-combinators'
 
 data:extend({
-    table.deep_merge({
-        data.raw['constant-combinator']['constant-combinator'],
+    meld.meld(
+        table.deep_copy(data.raw['constant-combinator']['constant-combinator']),
         {
             type = 'constant-combinator',
             name = name,
             subgroup = subgroup,
             minable = { mining_time = 0.1, result = name},
-        },
-    }),
-    table.deep_merge({
-        data.raw['item']['constant-combinator'],
+        }
+    ),
+    meld.meld(
+        table.deep_copy(data.raw['item']['constant-combinator']),
         {
             type = 'item',
             name = name,
             subgroup = subgroup,
             place_result = name,
             icon = '__egladil-combinators__/graphics/icons/constant-combinator-h320.png',
-        },
-    }),
+        }
+    ),
     {
         type = 'recipe',
         name = name,

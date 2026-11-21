@@ -131,13 +131,13 @@ if mods['speaker-signals-2'] then
     local signals = data.raw['item-group']['signals']
     local group = 'egladil-speaker-signals-2'
     data:extend({
-        table.deep_merge({
+        meld.meld(
             table.deep_copy(signals),
             {
                 name = group,
                 order = signals.order .. '-2',
             }
-        })
+        )
     })
 
     for _,subgroup in pairs(data.raw['item-subgroup']) do

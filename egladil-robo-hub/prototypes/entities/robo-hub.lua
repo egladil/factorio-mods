@@ -2,22 +2,22 @@
 local name = 'egladil-robo-hub'
 
 data:extend({
-    table.deep_merge({
-        data.raw['space-platform-hub']['space-platform-hub'],
+    meld.meld(
+        table.deep_copy(data.raw['space-platform-hub']['space-platform-hub']),
         {
             type = 'space-platform-hub',
             name = name,
             minable = { mining_time = 0.1, result = name},
-        },
-    }),
-    table.deep_merge({
-        data.raw['item']['space-platform-hub'],
+        }
+    ),
+    meld.meld(
+        table.deep_copy(data.raw['item']['space-platform-hub']),
         {
             type = 'item',
             name = name,
             place_result = name,
-        },
-    }),
+        }
+    ),
     meld.meld(
         table.deep_copy(data.raw['space-platform-starter-pack']['space-platform-starter-pack']),
         {
