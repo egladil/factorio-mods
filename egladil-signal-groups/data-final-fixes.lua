@@ -1,4 +1,4 @@
-table = require('__flib__.table')
+table = require('__egladil-lib__.lib.table')
 data_util = require('__egladil-lib__.lib.data-util')
 prototype_util = require('__flib__.prototypes')
 position_util = require('__flib__.position')
