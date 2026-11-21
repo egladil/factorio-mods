@@ -1,14 +1,14 @@
 {
 	"name": "egladil-balance",
-	"version": "0.0.1",
+	"version": "2.1.1",
 	"title": "egladil-balance",
 	"author": "egladil",
 	"contact": "",
 	"homepage": "",
-	"factorio_version": "2.0",
+	"factorio_version": "2.1",
 	"dependencies": [
-		"base >= 2.0.32",
-		"space-age >= 2.0.32"
+		"base >= 2.1.24",
+		"space-age >= 2.1.24"
 	],
 	"description": "Space Age science rebalancing"
 }
