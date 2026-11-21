@@ -5,3 +5,5 @@ desktop.ini
 /mod-list.json
 /mod-settings.dat
 /build/
+/docs/lua-api/
+/docs/wiki/
