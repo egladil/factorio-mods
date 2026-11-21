@@ -839,7 +839,10 @@ local function apply_config(entity, serialized)
         if existing[i] then
             existing[i] = nil
         else
-            create_proxy(entity, composite, config, i)
+            local inventory = target and target.get_inventory(i)
+            if inventory then
+                connect_inventory(entity, composite, config, inventory)
+            end
         end
     end
 
