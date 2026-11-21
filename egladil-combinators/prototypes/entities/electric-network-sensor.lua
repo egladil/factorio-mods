@@ -12,14 +12,15 @@ data:extend({
             minable = { mining_time = 0.1, result = name},
         },
     }),
-    table.deep_merge({
-        data.raw['container']['steel-chest'],
+    meld.meld(
+        table.deep_copy(data.raw['container']['steel-chest']),
         {
             type = 'proxy-container',
             name = name .. '-proxy',
+            inventory_size = meld.delete(),
             hidden = true,
-        },
-    }),
+        }
+    ),
     table.deep_merge({
         data.raw['item']['constant-combinator'],
         {

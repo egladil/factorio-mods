@@ -10,15 +10,16 @@ local function extend(args)
 end
 
 extend({
-    table.deep_merge({
-        data.raw['container']['steel-chest'],
+    meld.meld(
+        table.deep_copy(data.raw['container']['steel-chest']),
         {
             type = 'proxy-container',
             name = 'egladil-proxy-container',
+            inventory_size = meld.delete(),
             hidden = true,
             hidden_in_factoriopedia = true,
-        },
-    }),
+        }
+    ),
     meld.meld(
         table.deep_copy(data.raw['arithmetic-combinator']['arithmetic-combinator']),
         {

@@ -147,9 +147,21 @@ local function has_heat_buffer(entity)
 end
 
 --- @param entity LuaEntity
+--- @return integer
+local function count_fluidboxes(entity)
+    local count = 0
+    for i = 1, entity.fluids_count do
+        if entity.get_fluid_box_prototype(i) then
+            count = i
+        end
+    end
+    return count
+end
+
+--- @param entity LuaEntity
 --- @return LuaEntity?
 local function find_target(entity)
-    local target_pos = position.add(entity.position, direction.to_vector(entity.direction))
+    local target_pos = position.add(entity.position, position.from_direction(entity.direction, 1))
 
     local entities = entity.surface.find_entities({target_pos, target_pos})
 
@@ -274,11 +286,11 @@ local function check_fluidbox_cache(config)
         other_temperature = {},
     }
 
-    for i = 1, #target.fluidbox do
-        local fluidbox = target.fluidbox[i]
-        if fluidbox then
-            local prototypes = target.fluidbox.get_prototype(i)
-            prototypes = type(prototypes) == 'table' and prototypes or {prototypes}
+    local fluidbox_count = count_fluidboxes(target)
+    for i = 1, fluidbox_count do
+        local prototypes = target.get_fluid_box_prototype(i)
+        if prototypes then
+            prototypes = prototypes.object_name and {prototypes} or prototypes
 
             local amount = false
             local temperature = false
@@ -305,12 +317,12 @@ local function check_fluidbox_cache(config)
     end
 
     if config.fluidbox_amount['other'] then
-        for i = #target.fluidbox + 1, target.fluids_count do
+        for i = fluidbox_count + 1, target.fluids_count do
             table.insert(cache.other_amount, i)
         end
     end
     if config.fluidbox_temperature['other'] then
-        for i = #target.fluidbox + 1, target.fluids_count do
+        for i = fluidbox_count + 1, target.fluids_count do
             table.insert(cache.other_temperature, i)
         end
     end
@@ -341,7 +353,7 @@ local function update_signals(entity, composite, config)
     local fluidbox_cache = config.fluidbox_cache
     if fluidbox_cache then
         for _, i in pairs(fluidbox_cache.amount) do
-            local fluidbox = target.fluidbox[i]
+            local fluidbox = target.get_fluid(i)
             if fluidbox and fluidbox.amount > 0 then
                 local fluid_name = fluidbox.name
                 local value = fluid_values[fluid_name] or 0
@@ -349,7 +361,7 @@ local function update_signals(entity, composite, config)
             end
         end
         for _, i in pairs(fluidbox_cache.temperature) do
-            local fluidbox = target.fluidbox[i]
+            local fluidbox = target.get_fluid(i)
             if fluidbox and fluidbox.amount > 0 then
                 local fluid_name = fluidbox.name
                 local value = fluid_values[fluid_name] or 0
@@ -503,7 +515,7 @@ local function rebuild_gui_content(window, entity)
         end
     end
 
-    if target.fluids_count > #target.fluidbox then
+    if target.fluids_count > count_fluidboxes(target) then
         table.add({
             type='label',
             caption = {('egladil-interface.fluidbox-other'):format(production_type)},

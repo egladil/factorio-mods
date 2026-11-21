@@ -1,4 +1,6 @@
 
+local flib_array = require('__flib__.array')
+
 local name = 'egladil-stack-combinator'
 local hidden = hidden_composite.initialize(name, 32, 32)
 
@@ -42,7 +44,7 @@ local logic_blueprints = {
     round_down = '0eNrdVdtu2zAM/Rc+DnJXX9f4V4rCUGw2IWpLBiUnzQL/+yh7TbrV2Q3BsPXFoHg9FI+pI6zbAXsm46E8AtXWOCjvj+BoY3QbdP7QI5SwI/aDaBQY3QVFY/cm0sx2D6MCMg0+QxmPDwrQePKEc6LpcKjM0K2RxeEUj5tWN9RGO0uN5CG/7dBTHdW2W5PR3rLU6q2TVNYEIJI+vb3JFRygjAqpKWA927Za41bvSPzF6ZyoEnMzBbtgeCR2vvp5W7NHhLrehr4chjS/H2d7ZD0jhw/iZQffD39Q/zXsyqDfW36a+mFsoPQ8oIINI0qdR906/B7y25jJ7RQUMoyjRPWtPiBXDbqaqf+KfEYtON7MMTkBDpTx2vgfDy5+GVx6k0u1hhjr2X63PEg32923shDqzLSLsGdZml0Anl6JgNl/RMCP/z4BFyaVLU/KYSt0sPyLfEsuzOn1/Qh/66fI0WeES5Qij51b4lN+JT4lf5dPL3/ttJGvs6wWh1hc53pu38HtXGKWmVasvJt7WYphx93HKlapSh+USIlIiUjJSUrFmk9WOatMZSJlky4WSb6qEKvkC5yVAucXXsEO2U1l8yJZZatVfpcVn+Qzjl8Afu7JNw==',
 }
 
-local connector_names = table.invert(defines.wire_connector_id)
+local connector_names = table.inverted(defines.wire_connector_id)
 
 --- @type StackCombinatorOperation[]
 local operation_values = {'mult', 'div_up', 'div_down', 'round', 'round_up', 'round_down'}
@@ -54,10 +56,10 @@ local fluid_mode_values = {'none', 'pass', 'barrel'}
 local virtual_mode_values = {'none', 'pass'}
 
 local mode_dropdowns = {
-    operation = {values = operation_values, reverse = table.invert(operation_values)},
-    item_mode = {values = item_mode_values, reverse = table.invert(item_mode_values)},
-    fluid_mode = {values = fluid_mode_values, reverse = table.invert(fluid_mode_values)},
-    virtual_mode = {values = virtual_mode_values, reverse = table.invert(virtual_mode_values)},
+    operation = {values = operation_values, reverse = table.inverted(operation_values)},
+    item_mode = {values = item_mode_values, reverse = table.inverted(item_mode_values)},
+    fluid_mode = {values = fluid_mode_values, reverse = table.inverted(fluid_mode_values)},
+    virtual_mode = {values = virtual_mode_values, reverse = table.inverted(virtual_mode_values)},
 }
 
 --- @param type 'item'|'entity'|'fluid'|'virtual'
@@ -226,7 +228,7 @@ local function create_logic(entity, composite, config)
     end
 
     if #scripted_constants > 0 then
-        local signals = table.array_merge(scripted_constants)
+        local signals = flib_array.flatten(scripted_constants)
         signal_utils.set_signals(logic.scripted[1], signals)
     else
         hidden.destroy_entity(composite, config.hidden_id, logic.scripted[1])

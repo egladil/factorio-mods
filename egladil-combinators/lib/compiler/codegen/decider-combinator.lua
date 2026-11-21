@@ -156,7 +156,9 @@ local function compile(ast, options)
         visitor:visit(ast.else_branch)
         if current then
             if utils.two_point_one then
-                table.insert(else_outputs, current)
+                if current.constant ~= 0 then
+                    table.insert(else_outputs, current)
+                end
             elseif current.constant ~= 0 then
                 error({message = 'Factorio 2.1 is required for ?: else branches with a non-zero value.', pos = ast.else_branch.pos.extended})
             end

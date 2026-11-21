@@ -19,7 +19,7 @@ local FlowStatisticsMode = signal_utils.FlowStatisticsMode
 --- @param entity LuaEntity
 --- @return LuaEntity?
 local function find_target(entity)
-    local target_pos = position.add(entity.position, direction.to_vector(entity.direction))
+    local target_pos = position.add(entity.position, position.from_direction(entity.direction, 1))
 
     local entities = entity.surface.find_entities({target_pos, target_pos})
 

@@ -80,6 +80,7 @@ local function update_visualiser(entity, visualiser, err)
             control.parameters = {
                 conditions = behavior.conditions,
                 outputs = (#behavior.outputs > 0 and behavior.outputs or control.parameters.outputs),
+                else_outputs = behavior.else_outputs,
             }
         end)
         if not ok then

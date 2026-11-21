@@ -1,4 +1,4 @@
-table = require('__flib__.table')
+table = require('__egladil-lib__.lib.table')
 data_util = require('__egladil-lib__.lib.data-util')
 prototype_util = require('__flib__.prototypes')
 position = require('__flib__.position')
@@ -10,3 +10,7 @@ meld = require('meld')
 require('prototypes.signals.routes')
 require('prototypes.signals.surface-properties')
 --require('prototypes.signals.tech')
+
+for _, signal in pairs(data.raw['virtual-signal']) do
+    signal.added_by_egladil_combinators = nil
+end

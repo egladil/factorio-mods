@@ -30,8 +30,8 @@ utils.decider_combinator_op = {
 
 --- @type table<ArithmeticCombinatorParameterOperation|ComparatorString, CompilerBinaryOperator>
 utils.ast_binary_op = table.deep_merge({
-    table.invert(utils.arithmetic_combinator_op),
-    table.invert(utils.decider_combinator_op),
+    table.inverted(utils.arithmetic_combinator_op),
+    table.inverted(utils.decider_combinator_op),
     {
         ['>='] = '>=',
         ['<='] = '<=',

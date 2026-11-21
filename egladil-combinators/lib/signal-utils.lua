@@ -13,7 +13,7 @@ signal_utils.comparators = {
     ['!='] = function(a, b) return a ~= b end,
 }
 
-signal_utils.connector_names = table.invert(defines.wire_connector_id)
+signal_utils.connector_names = table.inverted(defines.wire_connector_id)
 
 signal_utils.wire_types = {
     [defines.wire_connector_id.circuit_red] = defines.wire_type.red,

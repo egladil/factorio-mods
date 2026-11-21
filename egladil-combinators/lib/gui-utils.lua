@@ -329,7 +329,7 @@ function gui_utils.update_signals_preview(element, wire_type, signals)
         return
     end
 
-    local style = table.invert(defines.wire_type)[wire_type] .. '_circuit_network_content_slot'
+    local style = table.inverted(defines.wire_type)[wire_type] .. '_circuit_network_content_slot'
     for i, signal in ipairs(signals) do
         element.add{
             type = 'sprite-button',

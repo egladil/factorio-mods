@@ -1,4 +1,4 @@
-table = require('__flib__.table')
+table = require('__egladil-lib__.lib.table')
 
 data:extend({
     {
