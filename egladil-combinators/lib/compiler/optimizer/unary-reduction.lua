@@ -2,32 +2,79 @@
 local utils = require('lib.compiler.utils')
 local default_visitor = require('lib.compiler.visitor')
 
---- @type table<CompilerBinaryOperator, {new_op: CompilerBinaryOperator, negate: ('both'|'left')?}>
+--- @alias CompilerNegationRule {new_op: CompilerBinaryOperator, negate: ('both'|'left')?, only_if_cancels: boolean?, comparison: boolean?}
+
+--- @type table<CompilerBinaryOperator, CompilerNegationRule>
 local arithmetic_negations = {
     ['+'] = {new_op = '-', negate = 'left'},
     ['-'] = {new_op = '+', negate = 'left'},
     ['*'] = {new_op = '*', negate = 'left'},
-    ['/'] = {new_op = '/', negate = 'left'},
 }
 
---- @type table<CompilerBinaryOperator, {new_op: CompilerBinaryOperator, negate: ('both'|'left')?}>
+--- @type table<CompilerBinaryOperator, CompilerNegationRule>
 local bitwise_negations = {
-    ['&'] = {new_op = '|', negate = 'both'},
-    ['|'] = {new_op = '&', negate = 'both'},
+    ['&'] = {new_op = '|', negate = 'both', only_if_cancels = true},
+    ['|'] = {new_op = '&', negate = 'both', only_if_cancels = true},
     ['^'] = {new_op = '^', negate = 'left'},
 }
 
---- @type table<CompilerBinaryOperator, {new_op: CompilerBinaryOperator, negate: ('both'|'left')?}>
+--- @type table<CompilerBinaryOperator, CompilerNegationRule>
 local boolean_negations = {
-    ['=='] = {new_op = '!='},
-    ['!='] = {new_op = '=='},
-    ['<'] = {new_op = '>='},
-    ['>'] = {new_op = '<='},
-    ['<='] = {new_op = '>'},
-    ['>='] = {new_op = '<'},
+    ['=='] = {new_op = '!=', comparison = true},
+    ['!='] = {new_op = '==', comparison = true},
+    ['<'] = {new_op = '>=', comparison = true},
+    ['>'] = {new_op = '<=', comparison = true},
+    ['<='] = {new_op = '>', comparison = true},
+    ['>='] = {new_op = '<', comparison = true},
     ['&&'] = {new_op = '||', negate = 'both'},
     ['||'] = {new_op = '&&', negate = 'both'},
 }
+
+--- @type table<string, string>
+local wildcard_swap = {
+    ['signal-everything'] = 'signal-anything',
+    ['signal-anything'] = 'signal-everything',
+}
+
+local wire_intrinsics = {red = true, green = true, input = true}
+
+--- @param node CompilerAstNode
+--- @return CompilerAstNode
+local function swap_wildcard(node)
+    if node.kind == 'signal' then
+        local swapped = node.signal.type == 'virtual' and wildcard_swap[node.signal.name]
+        if swapped then
+            node = utils.copy_node(node) --[[@as CompilerAstNodeSignal]]
+            node.signal = table.shallow_copy(node.signal)
+            node.signal.name = swapped
+        end
+    elseif node.kind == 'intrinsic' and wire_intrinsics[node.name] then
+        local argument = swap_wildcard(node.arguments[1])
+        if argument ~= node.arguments[1] then
+            node = utils.copy_node(node) --[[@as CompilerAstNodeIntrinsic]]
+            node.arguments = {argument}
+        end
+    end
+    return node
+end
+
+--- @param node CompilerAstNodeBinary
+--- @return CompilerAstNodeBinary
+local function negate_comparison(node)
+    local rule = boolean_negations[node.op]
+    assert(rule and rule.comparison)
+    node = utils.copy_node(node) --[[@as CompilerAstNodeBinary]]
+    node.op = rule.new_op
+    node.left = swap_wildcard(node.left)
+    node.right = swap_wildcard(node.right)
+    return node
+end
+
+--- @param ast CompilerAstNodeUnary
+--- @param node CompilerAstNode
+local function cancels(ast, node)
+    return node.kind == 'integer' or node.kind == 'boolean' or (node.kind == 'unary' and node.op == ast.op)
+end
 
 local binary_negation_sets = {
     ['-'] = arithmetic_negations,
@@ -106,6 +153,14 @@ local function reduce_negation(ast)
             return ast
         end
 
+        if negation.only_if_cancels and not (cancels(ast, node.left) or cancels(ast, node.right)) then
+            return ast
+        end
+
+        if negation.comparison then
+            return negate_comparison(node)
+        end
+
         node = utils.copy_node(node) --[[@as CompilerAstNodeBinary]]
         node.op = negation.new_op
 
@@ -120,6 +175,9 @@ local function reduce_negation(ast)
     end
 
     function visitor.visit_conditional(self, node) --[[@diagnostic disable-line]]
+        if not (cancels(ast, node.then_branch) and cancels(ast, node.else_branch)) then
+            return ast
+        end
         node = utils.copy_node(node) --[[@as CompilerAstNodeConditional]]
         node.then_branch = negate(node.then_branch)
         node.else_branch = negate(node.else_branch)
@@ -156,10 +214,10 @@ end
 
 --- @type table<CompilerBinaryOperator, table<CompilerUnaryOperator, true>>
 local binary_reductions = {
-    ['<'] = {['-'] = true},
-    ['>'] = {['-'] = true},
-    ['<='] = {['-'] = true},
-    ['>='] = {['-'] = true},
+    ['<'] = {['-'] = true, ['~'] = true},
+    ['>'] = {['-'] = true, ['~'] = true},
+    ['<='] = {['-'] = true, ['~'] = true},
+    ['>='] = {['-'] = true, ['~'] = true},
     ['=='] = {['-'] = true, ['~'] = true},
     ['!='] = {['-'] = true, ['~'] = true},
 }
@@ -188,5 +246,7 @@ function visitor.visit_binary(self, node) --[[@diagnostic disable-line]]
 
     return default_visit_binary(self, node)
 end
+
+visitor.negate_comparison = negate_comparison
 
 return visitor

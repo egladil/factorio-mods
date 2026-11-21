@@ -24,7 +24,7 @@ end
 
 function visitor.visit_call(self, node)
     local args = self:visit_all(node.arguments)
-    for i, arg in pairs(node.arguments) do
+    for i, arg in ipairs(node.arguments) do
         if args[i] ~= arg then
             --- @type CompilerAstNodeCall
             return {
@@ -42,7 +42,7 @@ end
 
 function visitor.visit_intrinsic(self, node)
     local args = self:visit_all(node.arguments)
-    for i, arg in pairs(node.arguments) do
+    for i, arg in ipairs(node.arguments) do
         if args[i] ~= arg then
             --- @type CompilerAstNodeIntrinsic
             return {
@@ -143,7 +143,7 @@ function visitor.visit_all(self, nodes)
     --- @type CompilerAstNode[]
     local result = {}
 
-    for _, node in pairs(nodes) do
+    for _, node in ipairs(nodes) do
         table.insert(result, self:visit(node))
     end
 

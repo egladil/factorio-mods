@@ -24,19 +24,6 @@ local function rebuild_single(node, op_pair)
     assert(op_pair.inverse)
     assert(node.op == op_pair.inverse)
 
-    local binary = node.node
-    if binary.kind == 'binary' then
-        if binary.op == op_pair.main then
-            binary = utils.copy_node(binary)
-            binary.op = op_pair.inverse
-            return binary
-        elseif binary.op == op_pair.inverse then
-            binary = utils.copy_node(binary)
-            binary.op = op_pair.main
-            return binary
-        end
-    end
-
     local type = (node.op == '!' and 'boolean' or 'number')
 
     local unary = utils.unary_ops[node.op]

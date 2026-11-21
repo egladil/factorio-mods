@@ -92,13 +92,112 @@ for _, entry in pairs(utils.signal_search_order) do
     end
 end
 
+--- @param v number
+--- @return integer
+function utils.to_int32(v)
+    v = v % 4294967296
+    if v >= 2147483648 then
+        v = v - 4294967296
+    end
+    return v
+end
+
+local to_int32 = utils.to_int32
+
+utils.int32 = {}
+
+--- @param a integer
+--- @param b integer
+function utils.int32.add(a, b) return to_int32(a + b) end
+--- @param a integer
+--- @param b integer
+function utils.int32.sub(a, b) return to_int32(a - b) end
+--- @param a integer
+--- @param b integer
+function utils.int32.mul(a, b)
+    local b_low = b % 65536
+    local b_high = (b - b_low) / 65536
+    return to_int32(to_int32(a * b_high) * 65536 + a * b_low)
+end
+--- @param a integer
+function utils.int32.neg(a) return to_int32(-a) end
+--- @param a integer
+function utils.int32.bnot(a) return to_int32(bit32.bnot(a)) end
+--- @param a integer
+--- @param b integer
+function utils.int32.band(a, b) return to_int32(bit32.band(a, b)) end
+--- @param a integer
+--- @param b integer
+function utils.int32.bor(a, b) return to_int32(bit32.bor(a, b)) end
+--- @param a integer
+--- @param b integer
+function utils.int32.bxor(a, b) return to_int32(bit32.bxor(a, b)) end
+
+--- @param a integer
+--- @param b integer
+function utils.int32.div(a, b)
+    if b == 0 then
+        return 0
+    end
+    local q = a / b
+    q = (q >= 0) and math.floor(q) or math.ceil(q)
+    if q > 2147483647 then
+        return 0
+    end
+    return q
+end
+
+--- @param a integer
+--- @param b integer
+function utils.int32.mod(a, b)
+    if b == 0 then
+        return 0
+    end
+    return to_int32(math.fmod(a, b))
+end
+
+--- @param a integer
+--- @param n integer
+function utils.int32.shl(a, n)
+    return to_int32(bit32.lshift(a, n % 32))
+end
+
+--- @param a integer
+--- @param n integer
+function utils.int32.shr(a, n)
+    return to_int32(bit32.arshift(a, n % 32))
+end
+
+--- @param a integer
+--- @param b integer
+function utils.int32.pow(a, b)
+    if b < 0 then
+        if a == 1 then
+            return 1
+        elseif a == -1 then
+            return (b % 2 == 0) and 1 or -1
+        end
+        return 0
+    end
+    local result = 1
+    local base = a
+    while b > 0 do
+        if b % 2 == 1 then
+            result = utils.int32.mul(result, base)
+        end
+        base = utils.int32.mul(base, base)
+        b = math.floor(b / 2)
+    end
+    return result
+end
+
 --- @param pos CompilerSimplePosition
 --- @param other CompilerSimplePosition
 function utils.inclusive_simple_pos(pos, other)
     --- @type CompilerSimplePosition
     return {
         start = math.min(pos.start, other.start),
-        finish = math.max(pos.start, other.start),
+        finish = math.max(pos.finish, other.finish),
     }
 end
 
@@ -441,7 +540,7 @@ function utils.compare_ast(lhs, rhs)
     end
 
     for k,_ in pairs(rhs) do
-        if k ~= 'pos' and not lhs[k] then
+        if k ~= 'pos' and lhs[k] == nil then
             return false
         end
     end
@@ -630,8 +729,21 @@ function utils.flatten_operators(ast, op, inverse_op)
         return node
     end
 
+    --- @param node CompilerAstNode
+    local function same_kind(node)
+        if node.type ~= ast.type then
+            return false
+        end
+        if op == '!=' and node.kind == 'binary' then
+            return node.left.type == 'boolean' and node.right.type == 'boolean'
+        end
+        return true
+    end
+
     function visitor.visit_unary(self, node) --[[@diagnostic disable-line]]
-        if node.op == op then
+        if not same_kind(node) then
+            add(node)
+        elseif node.op == op then
             self:visit(node.operand)
         elseif inverse_op and node.op == inverse_op then
             local old_inverse = inverse
@@ -646,7 +758,9 @@ function utils.flatten_operators(ast, op, inverse_op)
     end
 
     function visitor.visit_binary(self, node) --[[@diagnostic disable-line]]
-        if node.op == op then
+        if not same_kind(node) then
+            add(node)
+        elseif node.op == op then
             self:visit(node.left)
             self:visit(node.right)
         elseif inverse_op and node.op == inverse_op then
@@ -680,7 +794,7 @@ end
 function utils.expand_general_intrinsic(node, expansion)
     local current
 
-    for _,arg in pairs(node.arguments) do
+    for _,arg in ipairs(node.arguments) do
         if current then
             --- @type CompilerAstNodeBinary
             current = {
