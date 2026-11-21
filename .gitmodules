@@ -1,0 +1,3 @@
+[submodule "ionicons/ionicons-src"]
+	path = ionicons/ionicons-src
+	url = https://github.com/ionic-team/ionicons.git

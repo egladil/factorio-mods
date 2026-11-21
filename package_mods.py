@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -21,6 +22,9 @@ STATE_FILE = BUILD_DIR / ".package_state.json"
 
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 FACTORIO_VERSION_RE = re.compile(r"^\d+\.\d+$")
+GENERATORS = [
+    (ROOT / "ionicons" / "factorio-mod.py", ROOT / "ionicons" / "out" / "ionicons"),
+]
 STALE_ZIP_RE = re.compile(r"^(.+)_\d+\.\d+\.\d+\.zip$")
 
 
@@ -52,10 +56,20 @@ def make_zip(mod_dir: Path, name: str, version: str, out: Path) -> None:
     tmp.replace(out)
 
 
+def run_generators(force: bool) -> None:
+    for script, _ in GENERATORS:
+        cmd = [sys.executable, str(script)] + (["--force"] if force else [])
+        print(f"  generating {script.parent.name}")
+        subprocess.run(cmd, check=True, cwd=script.parent)
+
+
 def find_mods(root: Path):
     for d in sorted(root.iterdir()):
         if d.is_dir() and (d / "info.json").is_file():
             yield d
+    for _, out_dir in GENERATORS:
+        if (out_dir / "info.json").is_file():
+            yield out_dir
 
 
 def warn(mod_dir: Path, info: dict) -> None:
@@ -86,6 +100,8 @@ def main() -> int:
     state = {}
     if state_file.is_file():
         state = json.loads(state_file.read_text(encoding="utf-8"))
+
+    run_generators(args.force)
 
     expected_zips = {}
     packaged = skipped = 0
