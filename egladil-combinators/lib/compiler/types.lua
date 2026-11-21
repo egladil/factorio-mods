@@ -150,11 +150,31 @@
 --- @field outputs DeciderCombinatorOutput[]
 --- @field else_outputs DeciderCombinatorOutput[]
 --- @field signals table<string, CompilerUnrealizedSignal>
+--- @field explicit_outputs table<DeciderCombinatorOutput, true> outputs whose signal was chosen by the user (`output(sig, constant)`)
+--- @field rename_targets table<DeciderCombinatorOutput, SignalID> copy outputs that `output(sig, value)` wants renamed to `sig`
 
 --- @class CompilerDeciderCombinatorCodegenOptions
 
+--- @class CompilerBlueprintPort
+--- @field entity_number uint32
+--- @field wire_connector_id defines.wire_connector_id
+--- @field color 'red'|'green'
+
 --- @class CompilerBlueprint
---- @field entities BlueprintEntity[]
+--- @field entities BlueprintEntity[] wires live on BlueprintEntity.wires
+--- @field inputs CompilerBlueprintPort[] connect the external red/green input to any of these (per color)
+--- @field outputs CompilerBlueprintPort[] the result appears here
+--- @field latency integer ticks from input to output
+--- @field temporary_count integer distinct temporary signals used
+--- @field stats {bus_values: integer, delay_steps: integer, tapped_delays: integer}
 
 --- @class CompilerBlueprintCodegenOptions
---- @field combinators CompilerCombinatorTypes?
+--- @field combinators CompilerCombinatorTypes? default vanilla prototype names
+--- @field temporary_signals SignalID[]? overrides the pool of temporary signals (tests)
+
+--- @class CompilerBlueprintOpKind
+--- @field combinator 'arithmetic_combinator'|'decider_combinator'|'selector_combinator'|'constant_combinator'
+--- @field input_model 'per_operand'|'whole_input'|'none'
+--- @field shape fun(op: table): 'scalar'|'vector'
+--- @field emit fun(op: table): table control_behavior for the BlueprintEntity
+--- @field fixed_output SignalID? set when the combinator cannot choose its output signal

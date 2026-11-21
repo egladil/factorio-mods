@@ -68,6 +68,12 @@ local function update_visualiser(entity, visualiser, err)
                     pos = first.node.pos.extended,
                 })
             end
+            if next(behavior.rename_targets) then
+                error({
+                    message = 'output() with a non-constant value needs the blueprint compiler',
+                    pos = ast.pos.extended,
+                })
+            end
             return behavior
         end)
         if not ok then

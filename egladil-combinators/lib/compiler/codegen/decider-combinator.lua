@@ -40,6 +40,11 @@ local function compile(ast, options)
         return signal
     end
 
+    --- @type table<DeciderCombinatorOutput, true>
+    local explicit_outputs = {}
+    --- @type table<DeciderCombinatorOutput, SignalID>
+    local rename_targets = {}
+
     --- @type DeciderCombinatorOutput[]
     local outputs = {}
     --- @type DeciderCombinatorOutput[]
@@ -119,12 +124,14 @@ local function compile(ast, options)
                 assert(signal)
                 --- @type DeciderCombinatorOutput?
                 current = nil
-                if value_arg.type == 'signal' then
-                    set_current_value(new_unrealized_signal(value_arg).name)
+                self:visit(value_arg)
+                if current.constant ~= nil then
+                    current.signal = signal.signal
+                    explicit_outputs[current] = true
                 else
-                    self:visit(value_arg)
+                    -- A decider cannot rename a copied signal. The caller has to rename it to the target.
+                    rename_targets[current] = signal.signal
                 end
-                current.signal = signal.signal
             else
                 set_current_signal(new_unrealized_signal(node))
             end
@@ -325,6 +332,8 @@ local function compile(ast, options)
         outputs = outputs,
         else_outputs = else_outputs,
         signals = unrealized_signals_by_name,
+        explicit_outputs = explicit_outputs,
+        rename_targets = rename_targets,
     }
 end
 
