@@ -121,7 +121,9 @@ event_manager.register({
     composite_entities.remove(composite, entity)
     composite_entities.destroy(composite)
 
+    local data = get_data()
     local hidden_id = data[entity.unit_number]
+    data[entity.unit_number] = nil
     if hidden_id then
         hidden.release_id(hidden_id)
     end
