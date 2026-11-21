@@ -518,7 +518,7 @@ local function rebuild_gui_content(window, entity)
     if target.fluids_count > count_fluidboxes(target) then
         table.add({
             type='label',
-            caption = {('egladil-interface.fluidbox-other'):format(production_type)},
+            caption = {'egladil-interface.fluidbox-other'},
             tooltip = {'egladil-interface.update-cost-tooltip'},
         })
         table.add({type='label', caption='  '})

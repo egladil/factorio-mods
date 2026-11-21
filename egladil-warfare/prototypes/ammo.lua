@@ -55,9 +55,6 @@ local function make_promethium_ammo(source)
     }
 
     data:extend({prototype, recipe})
-    if projectile then
-        data:extend({projectile})
-    end
 
     table.insert(technology.effects, {
         type = 'unlock-recipe',

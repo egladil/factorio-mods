@@ -1,4 +1,6 @@
 
+local prototype_util = require('__flib__.prototypes')
+
 local localisation = {}
 
 ---@param source data.ItemPrototype|data.FluidPrototype|data.EntityPrototype|data.EquipmentPrototype|data.TilePrototype

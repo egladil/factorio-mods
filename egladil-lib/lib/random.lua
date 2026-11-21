@@ -3,7 +3,7 @@ local random = {}
 
 --- @param seed integer
 function random.seeded_generator(seed)
-    generator = game.create_random_generator()
+    local generator = game.create_random_generator()
     generator.re_seed(seed)
     return generator
 end

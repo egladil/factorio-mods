@@ -740,10 +740,12 @@ event_manager.register(defines.events.on_force_created, 'egladil-on-force-create
 
 --- @param surface LuaSurface
 --- @param target_surface LuaSurface?
+--- @return LuaEntity[] pods matching the target
+--- @return integer count all cargo pods on the surface
 local function collect_pods(surface, target_surface)
     local count = surface.count_entities_filtered{type='cargo-pod'}
     if count == 0 then
-        return {}
+        return {}, 0
     end
 
     local pods = {}
@@ -756,7 +758,7 @@ local function collect_pods(surface, target_surface)
         end
     end
 
-    return pods
+    return pods, count
 end
 
 --- @param entity LuaEntity
@@ -802,7 +804,7 @@ commands.add_command('force-finish-pods',
         end
 
         for _,surface in pairs(game.surfaces) do
-            local pods = collect_pods(surface, player_surface)
+            local pods, count = collect_pods(surface, player_surface)
 
             if #pods > 0 then
                 game.print(surface.name .. ': ' .. tostring(count) .. ' pods, ' .. tostring(#pods) .. ' targeting player surface')
@@ -818,7 +820,7 @@ commands.add_command('force-finish-all-pods',
     'Transfer contents of all pods on all surfaces and then destroy them.',
     function(command)
         for _,surface in pairs(game.surfaces) do
-            local pods = collect_pods(surface)
+            local pods, count = collect_pods(surface)
 
             if #pods > 0 then
                 game.print(surface.name .. ': ' .. tostring(count) .. ' pods, ' .. tostring(#pods))

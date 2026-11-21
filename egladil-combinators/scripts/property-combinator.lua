@@ -54,6 +54,7 @@ local function add_custom_properties(entity, signals, custom_properties)
 
     if custom_properties.solar_power then
         local solar_power = 0
+        local platform = surface.platform
         if platform then
             if platform.space_location then
                 solar_power = platform.space_location.solar_power_in_space

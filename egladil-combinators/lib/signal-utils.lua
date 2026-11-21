@@ -194,7 +194,7 @@ function signal_utils.set_signals(entity, signals)
             fix_signal_quality(signal)
             table.insert(filters, signal)
             if #filters >= 1000 then
-                section = control.add_section()
+                local section = control.add_section()
                 section.filters = filters
                 filters = {}
             end
@@ -202,7 +202,7 @@ function signal_utils.set_signals(entity, signals)
     end
 
     if #filters > 0 then
-        section = control.add_section()
+        local section = control.add_section()
         section.filters = filters
     end
 end

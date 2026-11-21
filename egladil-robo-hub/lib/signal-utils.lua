@@ -249,7 +249,7 @@ end
 --- @param signal SignalID|string
 --- @return SignalID
 function signal_utils.as_signal(signal)
-    if type(lhs) ~= 'string' then
+    if type(signal) ~= 'string' then
         return signal
     end
 

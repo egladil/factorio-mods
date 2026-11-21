@@ -35,7 +35,7 @@ function update_spreader.unregister(rate, id)
         return
     end
 
-    local when = 1 + (game.tick % rate)
+    local when = 1 + (id % rate)
     local updates = by_rate[when]
     if not updates then
         return

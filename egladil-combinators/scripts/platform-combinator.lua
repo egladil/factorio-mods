@@ -501,7 +501,7 @@ local function serialize_config(entity)
     local serialized = {
         interrupt_signal=config.interrupt_signal and table.deep_copy(config.interrupt_signal),
         schedule_signal=config.schedule_signal and table.deep_copy(config.schedule_signal),
-        cant_leave_signal=config.heat_signal and table.deep_copy(config.cant_leave_signal),
+        cant_leave_signal=config.cant_leave_signal and table.deep_copy(config.cant_leave_signal),
     }
 
     return serialized

@@ -63,6 +63,27 @@ local function release_id(data, id)
         return
     end
 
+    local surface = game.surfaces[surface_name]
+    if surface and data.width and data.width > 0 and data.height and data.height > 0 then
+        local cx = id * data.width
+        local cy = data.offset or 0
+        local entities = surface.find_entities_filtered{
+            area = {
+                {cx - data.width / 2, cy - data.height / 2},
+                {cx + data.width / 2, cy + data.height / 2},
+            },
+        }
+        for _, leftover in pairs(entities) do
+            if leftover.valid then
+                local owner = composite_entities.get_for_entity(leftover)
+                if owner then
+                    composite_entities.remove(owner, leftover)
+                end
+                leftover.destroy()
+            end
+        end
+    end
+
     local free_list = data.free_ids
     if not free_list then
         free_list = {}
