@@ -9,7 +9,6 @@
 	"dependencies": [
 		"base >= 2.1.24",
         "egladil-lib >= 2.1.2",
-		"flib >= 0.17.2",
 		"?space-age >= 2.1.24"
 	],
 	"description": "More turrets and other combat related things"

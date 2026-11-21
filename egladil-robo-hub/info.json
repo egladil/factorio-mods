@@ -9,7 +9,6 @@
 	"dependencies": [
 		"base >= 2.1.24",
 		"space-age >= 2.1.24",
-		"flib >= 0.17.2",
 		"egladil-lib >= 2.1.2"
 	],
 	"description": "Roboport platform hub"
