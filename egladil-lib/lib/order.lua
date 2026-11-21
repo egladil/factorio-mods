@@ -71,7 +71,7 @@ order.sequence.n16 = {
 order.sequence.n9 = {
     0, 7, 8,
     1, 4, 2,
-    9, 6, 3,
+    5, 6, 3,
 }
 
 order.sequence.n4 = {
